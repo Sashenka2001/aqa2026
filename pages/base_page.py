@@ -1,5 +1,4 @@
-from pages.elements import WebElement
-
+from pages.elements import WebElement, ManyWebElements
 
 
 class ItemProxy:
@@ -19,6 +18,19 @@ class ItemProxy:
 
     def __dir__(self):
         return list(self.page.locators.keys()) + super().__dir__()
+
+
+class ItemsProxy(ItemProxy):
+    def __getattr__(self, name: str) -> ManyWebElements:
+        _xpath = self.page.locators.get(name)
+        if _xpath is None:
+            msg = (
+                f"{self.page.__class__.__name__} has no xpath "
+                f"for element: {name}, "
+                f"maybe typo? Existing names are: {list(self.page.locators.keys())}"
+            )
+            raise AttributeError(msg)
+        return ManyWebElements(driver=self.page.driver, xpath=_xpath)
 
 
 class PageMeta(type):
@@ -45,3 +57,4 @@ class BasePage(metaclass=PageMeta):
     def __init__(self, driver):
         self.driver = driver
         self.item = ItemProxy(self)
+        self.items = ItemsProxy(self)

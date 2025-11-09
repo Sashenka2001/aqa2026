@@ -1,3 +1,5 @@
+from time import sleep
+
 import pytest
 from pages.login_page import LoginPage
     
@@ -5,6 +7,7 @@ def test_login_data_incorrect(close_cookies_popup, login_page):
     login_page.enter_email("test@1secmail.com")
     login_page.enter_password("wrongpassword")
     login_page.click_login()
+    sleep(3)
     assert login_page.is_error_message_presented()
 
 def test_login_empty_fields(close_cookies_popup,login_page):

@@ -7,7 +7,9 @@ from selenium.webdriver.common.by import By
 from selenium.webdriver.support.ui import WebDriverWait
 import time
 
+from pages.cart_page import CartPage
 from pages.home_page import HomePage
+from pages.products_page import ProductsPage
 from pages.signup_in_page import SignupPage
 from pages.login_page import LoginPage
 
@@ -62,4 +64,11 @@ def close_cookies_popup(driver):
             button.click()
     except Exception:
         pass
-      
+
+@pytest.fixture
+def cart_page(driver):
+    return CartPage(driver)
+
+@pytest.fixture
+def products_page(driver):
+    return ProductsPage(driver)

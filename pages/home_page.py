@@ -26,6 +26,11 @@ class HomePage(BasePage):
     subscription = '//input[@id="susbscribe_email"]'
     submit_subscribe = '//button[@id="subscribe"]'
     copyright = '//*[text()="Copyright ©"]'
+    input_email_locator = "//input[@data-qa='login-email']"
+    input_password_locator = "//input[@data-qa='login-password']"
+    login_button_locator = "//button[@data-qa='login-button']"
+    error_message_locator = "//p[text()='Your email or password is incorrect!']"
+    logout_button_locator = "//a[contains(text(), 'Logout')]"
 
 if __name__ == "__main__":
     driver = ""

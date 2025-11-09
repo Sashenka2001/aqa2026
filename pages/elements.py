@@ -23,7 +23,7 @@ class WebElement():
         self._locator = (By.XPATH, kwargs.get('xpath'))
         # if "css" in  kwargs:
         #     self._locator = (By.CSS_SELECTOR, kwargs['css'])
-    
+
     def find(self, timeout=10):
         """ Find element on the page. """
 
@@ -31,7 +31,7 @@ class WebElement():
 
         try:
             element = WebDriverWait(self._web_driver, timeout).until(
-               EC.presence_of_element_located(self._locator)
+                EC.presence_of_element_located(self._locator)
             )
         except (EXCEPT.WebDriverException, EXCEPT.JavascriptException):
             print(('Element not found on the page!', 'red'))
@@ -159,7 +159,7 @@ class WebElement():
 
         if element:
             action = ActionChains(self._web_driver)
-            action.move_to_element_with_offset(element, x_offset, y_offset).\
+            action.move_to_element_with_offset(element, x_offset, y_offset). \
                 pause(hold_seconds).click(on_element=element).perform()
         else:
             msg = 'Element with locator {0} not found'
@@ -202,7 +202,7 @@ class WebElement():
 
         # Scroll page to the element (option #1):
         self._web_driver.execute_script("arguments[0].scrollIntoView();", element)
-        
+
         # Scroll to element (option #2 - sometimes it is only one working solution)
         # element.send_keys(Keys.DOWN)
 
@@ -213,14 +213,13 @@ class WebElement():
 
         # Delete element:
         self._web_driver.execute_script("arguments[0].remove();", element)
-    
+
     def select(self, text: str):
         """ Select element from the selector """
 
         select_element = self.find()
         _select = Select(select_element)
         _select.select_by_visible_text(text)
-
 
 
 class ManyWebElements(WebElement):
@@ -238,7 +237,7 @@ class ManyWebElements(WebElement):
 
         try:
             elements = WebDriverWait(self._web_driver, timeout).until(
-               EC.presence_of_all_elements_located(self._locator)
+                EC.presence_of_all_elements_located(self._locator)
             )
         except:
             print(('Elements not found on the page!', 'red'))
