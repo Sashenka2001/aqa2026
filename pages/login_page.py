@@ -1,5 +1,6 @@
 from pages.base_page import BasePage
 
+
 class LoginPage(BasePage):
     def __init__(self, driver):
         super().__init__(driver)
@@ -10,9 +11,9 @@ class LoginPage(BasePage):
     login_button_locator = "//button[@data-qa='login-button']"
     error_message_locator = "//p[text()='Your email or password is incorrect!']"
     logout_button_locator = "//a[contains(text(), 'Logout')]"
-        
+
     login_page_url = BasePage.URL + "/login"
-    
+
     def enter_email(self, email):
         email_field = self.item.input_email_locator
         email_field.send_keys(email)
@@ -32,4 +33,3 @@ class LoginPage(BasePage):
 
     def is_logout_button_presented(self):
         return self.item.logout_button_locator.is_visible()
-    

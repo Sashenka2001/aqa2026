@@ -1,6 +1,5 @@
-from time import sleep
-
 import pytest
+from time import sleep
 from pages.login_page import LoginPage
     
 def test_login_data_incorrect(close_cookies_popup, login_page):

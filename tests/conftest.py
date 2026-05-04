@@ -7,11 +7,7 @@ from selenium.webdriver.common.by import By
 from selenium.webdriver.support.ui import WebDriverWait
 import time
 
-from pages.cart_page import CartPage
-from pages.home_page import HomePage
-from pages.products_page import ProductsPage
-from pages.signup_in_page import SignupPage
-from pages.login_page import LoginPage
+from pages import CartPage, HomePage, ProductPage, ProductsPage, SignupPage, LoginPage
 
 def firefox(debug=False):
     options = FirefoxOptions()
@@ -59,7 +55,7 @@ def login_page(driver):
 @pytest.fixture(autouse=True)
 def close_cookies_popup(driver):
     try:
-        button = driver.find_element(By.XPATH, "//button[@aria-label='Consent']")
+        button = driver.find_element(By.XPATH, "//button[@aria-label='Соглашаюсь']")
         if button.is_displayed() and button.is_enabled():
             button.click()
     except Exception:
@@ -72,3 +68,7 @@ def cart_page(driver):
 @pytest.fixture
 def products_page(driver):
     return ProductsPage(driver)
+
+@pytest.fixture
+def product_page(driver):
+    return ProductPage(driver)

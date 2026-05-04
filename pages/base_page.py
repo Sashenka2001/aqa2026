@@ -58,3 +58,6 @@ class BasePage(metaclass=PageMeta):
         self.driver = driver
         self.item = ItemProxy(self)
         self.items = ItemsProxy(self)
+
+    def open_card(self):
+        return CartPage(self.driver)
